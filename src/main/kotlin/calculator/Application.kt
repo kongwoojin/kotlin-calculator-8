@@ -5,7 +5,12 @@ import camp.nextstep.edu.missionutils.Console
 fun main() {
     val input = Console.readLine()
     val numbers = input.splitWithSeparator(input.extractCustomSeparator())
+    numbers.checkOnlyPositiveNumber()
     println("결과 : ${numbers.sum()}")
+}
+
+private fun List<Int>.checkOnlyPositiveNumber() = forEach {
+    if (it < 0) throw IllegalArgumentException()
 }
 
 private fun String.splitWithSeparator(separator: String?): List<Int> {
